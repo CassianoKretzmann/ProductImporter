@@ -1,0 +1,265 @@
+{
+  "info": {
+    "name": "Product Importer API",
+    "description": "API for importing products from CSV files and retrieving product data with filtering, sorting, and pagination capabilities.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5059",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get Products",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/product?name={{name}}&minPrice={{minPrice}}&maxPrice={{maxPrice}}&expirationFrom={{expirationFrom}}&expirationTo={{expirationTo}}&sortBy={{sortBy}}&order={{order}}&page={{page}}&pageSize={{pageSize}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "product"],
+          "query": [
+            {
+              "key": "name",
+              "value": "{{name}}",
+              "description": "Filter by product name (partial match)"
+            },
+            {
+              "key": "minPrice",
+              "value": "{{minPrice}}",
+              "description": "Minimum price filter"
+            },
+            {
+              "key": "maxPrice",
+              "value": "{{maxPrice}}",
+              "description": "Maximum price filter"
+            },
+            {
+              "key": "expirationFrom",
+              "value": "{{expirationFrom}}",
+              "description": "Expiration date from (ISO 8601 format)"
+            },
+            {
+              "key": "expirationTo",
+              "value": "{{expirationTo}}",
+              "description": "Expiration date to (ISO 8601 format)"
+            },
+            {
+              "key": "sortBy",
+              "value": "{{sortBy}}",
+              "description": "Sort field: name, price, expiration, createdat"
+            },
+            {
+              "key": "order",
+              "value": "{{order}}",
+              "description": "Sort order: asc or desc"
+            },
+            {
+              "key": "page",
+              "value": "{{page}}",
+              "description": "Page number (1-based)"
+            },
+            {
+              "key": "pageSize",
+              "value": "{{pageSize}}",
+              "description": "Items per page"
+            }
+          ]
+        },
+        "description": "Retrieve products with advanced filtering, sorting, and pagination"
+      },
+      "response": [
+        {
+          "name": "Success Response",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/product?page=1&pageSize=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "product"],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "pageSize",
+                  "value": "10"
+                }
+              ]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"items\": [\n    {\n      \"name\": \"Sample Product\",\n      \"price\": 29.99,\n      \"currency\": \"USD\",\n      \"expirationDate\": \"2024-12-31T23:59:59Z\"\n    }\n  ],\n  \"total\": 1,\n  \"page\": 1,\n  \"pageSize\": 10\n}"
+        }
+      ]
+    },
+    {
+      "name": "Import Products from CSV",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": [],
+              "description": "CSV file containing product data"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/product/import",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "product", "import"]
+        },
+        "description": "Import products from a CSV file. Expected CSV format: Name,Price,Currency,ExpirationDate"
+      },
+      "response": [
+        {
+          "name": "Import Success",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/product/import",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "product", "import"]
+            }
+          },
+          "status": "OK",
+          "code": 200,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"message\": \"Products imported successfully\",\n  \"importedCount\": 1000,\n  \"success\": true\n}"
+        },
+        {
+          "name": "Import Error",
+          "originalRequest": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": []
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/product/import",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "product", "import"]
+            }
+          },
+          "status": "Internal Server Error",
+          "code": 500,
+          "_postman_previewlanguage": "json",
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "cookie": [],
+          "body": "{\n  \"error\": \"Error importing products after processing 500 items: Invalid data format\"\n}"
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5059",
+      "type": "string"
+    },
+    {
+      "key": "name",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "minPrice",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "maxPrice",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "expirationFrom",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "expirationTo",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sortBy",
+      "value": "name",
+      "type": "string"
+    },
+    {
+      "key": "order",
+      "value": "asc",
+      "type": "string"
+    },
+    {
+      "key": "page",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "pageSize",
+      "value": "50",
+      "type": "string"
+    }
+  ]
+}

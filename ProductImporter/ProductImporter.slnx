@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="ProductImporter.Application.Tests/ProductImporter.Application.Tests.csproj" Id="789e0529-c0d2-46f7-befc-161189e25751" />
+  </Folder>
+  <Project Path="ProductImporter.Application/ProductImporter.Application.csproj" Id="c810d5a2-6b27-4f6f-be97-4a9d79943b2c" />
+  <Project Path="ProductImporter.Domain/ProductImporter.Domain.csproj" Id="352a9620-95f0-4139-b2c0-54bf663ffc32" />
+  <Project Path="ProductImporter.Infrastructure/ProductImporter.Infrastructure.csproj" Id="e2439938-f11b-42ca-8991-6de35213d6fa" />
+  <Project Path="ProductImporter/ProductImporter.API.csproj" />
+</Solution>
